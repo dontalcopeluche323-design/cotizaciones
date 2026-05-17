@@ -1,0 +1,277 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rojo: #8B1414;
+    --rojo-mid: #A01E1E;
+    --rojo-light: #C94C4C;
+    --rojo-pale: #F5D0D0;
+    --beige: #F5EDD6;
+    --beige-mid: #EDE0C4;
+    --beige-dark: #D6C99A;
+    --marfil: #FAF6EE;
+    --cafe: #3D2B0A;
+    --cafe-mid: #5C4118;
+  }
+  .app { padding: 1rem 0; font-family: 'Cinzel', serif; }
+
+  .header-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px; background: var(--rojo);
+    border-radius: var(--border-radius-lg); margin-bottom: 16px;
+    border: 1.5px solid var(--rojo-light);
+  }
+  .logo-area {
+    width: 56px; height: 56px; border-radius: var(--border-radius-md);
+    border: 1.5px dashed rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; overflow: hidden; flex-shrink: 0;
+    background: rgba(255,255,255,0.12); position: relative;
+  }
+  .logo-area img { width: 100%; height: 100%; object-fit: cover; }
+  .logo-area .logo-placeholder { font-size: 10px; color: rgba(255,255,255,0.75); text-align: center; line-height: 1.4; font-family: 'Cinzel', serif; }
+  .logo-area input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .company-name-wrap { flex: 1; }
+  .company-name-display {
+    font-size: 18px; font-weight: 700; color: #fff;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    font-family: 'Cinzel', serif; letter-spacing: 0.08em;
+  }
+  .company-name-display i { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .company-name-input {
+    font-size: 18px; font-weight: 700; border: none; outline: none;
+    background: transparent; color: #fff;
+    border-bottom: 2px solid rgba(255,255,255,0.5); width: 100%;
+    font-family: 'Cinzel', serif; letter-spacing: 0.08em;
+  }
+  .company-sub { font-size: 10px; color: rgba(255,255,255,0.6); margin-top: 4px; letter-spacing: 0.14em; text-transform: uppercase; font-family: 'Cinzel', serif; }
+
+  .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .toolbar input[type=text], .toolbar select {
+    font-size: 12px; padding: 6px 10px; height: 34px;
+    border-radius: var(--border-radius-md); font-family: 'Cinzel', serif;
+    background: var(--marfil); border: 1px solid var(--beige-dark); color: var(--cafe);
+  }
+  .toolbar input[type=text] { flex: 1; min-width: 160px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; font-size: 10px; font-weight: 700; letter-spacing: 0.07em;
+    border-radius: var(--border-radius-md); cursor: pointer;
+    border: 1px solid var(--beige-dark);
+    background: var(--marfil); color: var(--cafe); white-space: nowrap;
+    font-family: 'Cinzel', serif; text-transform: uppercase;
+  }
+  .btn:hover { background: var(--beige); }
+  .btn.primary { background: var(--rojo); border-color: var(--rojo-mid); color: #fff; }
+  .btn.primary:hover { background: var(--rojo-mid); }
+  .btn.danger { border-color: #c0392b; color: #c0392b; background: var(--marfil); }
+  .btn.danger:hover { background: #fdecea; }
+
+  .month-tabs { display: flex; gap: 4px; margin-bottom: 16px; flex-wrap: wrap; }
+  .month-tab {
+    padding: 5px 14px; font-size: 9px; border-radius: 99px;
+    border: 1px solid var(--beige-dark); background: var(--marfil);
+    color: var(--cafe-mid); cursor: pointer;
+    font-family: 'Cinzel', serif; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .month-tab.active { background: var(--rojo); border-color: var(--rojo); color: #fff; font-weight: 700; }
+  .month-tab:hover:not(.active) { background: var(--beige); }
+
+  .quote-form {
+    background: var(--marfil); border: 1px solid var(--beige-dark);
+    border-radius: var(--border-radius-lg); padding: 16px; margin-bottom: 16px;
+  }
+  .quote-form h3 { font-size: 11px; font-weight: 700; margin-bottom: 12px; color: var(--rojo); font-family: 'Cinzel', serif; letter-spacing: 0.12em; text-transform: uppercase; }
+  .form-grid { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 1fr; gap: 8px; align-items: end; }
+  .form-group label { font-size: 9px; color: var(--rojo-mid); display: block; margin-bottom: 3px; font-family: 'Cinzel', serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+  .form-group input, .form-group select {
+    width: 100%; font-size: 12px; font-family: 'Cinzel', serif;
+    background: #fff; border: 1px solid var(--beige-dark); color: var(--cafe);
+    border-radius: var(--border-radius-md); padding: 6px 8px; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--rojo-light); }
+
+  .table-wrap { border-radius: var(--border-radius-lg); overflow: hidden; border: 2px solid var(--rojo); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; font-family: 'Cinzel', serif; }
+  thead th {
+    text-align: left; padding: 11px 10px; font-size: 9px; font-weight: 700;
+    color: #fff; background: var(--rojo);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  tbody tr { background: var(--beige); border-bottom: 1px solid var(--beige-dark); }
+  tbody tr:nth-child(even) { background: var(--marfil); }
+  tbody tr:hover { background: var(--rojo-pale); }
+  tbody td { padding: 9px 10px; color: var(--cafe); font-family: 'Cinzel', serif; font-size: 11px; }
+  .col-num { width: 32px; text-align: center; }
+  .col-date { width: 92px; }
+  .col-cliente { width: auto; }
+  .col-concepto { width: auto; }
+  .col-cant { width: 52px; text-align: right; }
+  .col-precio { width: 90px; text-align: right; }
+  .col-total { width: 100px; text-align: right; }
+  .col-acc { width: 60px; text-align: center; }
+
+  .totals-bar {
+    background: var(--rojo); border-radius: var(--border-radius-lg);
+    padding: 16px; margin-top: 16px; border: 1.5px solid var(--rojo-light);
+  }
+  .totals-row { display: flex; justify-content: flex-end; gap: 32px; align-items: center; flex-wrap: wrap; }
+  .total-item { text-align: right; }
+  .total-item .label { font-size: 9px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Cinzel', serif; font-weight: 700; }
+  .total-item .val { font-size: 15px; font-weight: 700; color: #fff; font-family: 'Cinzel', serif; }
+  .total-item.grand .val { font-size: 20px; color: var(--beige); }
+  .iva-selector { display: flex; align-items: center; gap: 8px; }
+  .iva-selector span { font-size: 10px; color: rgba(255,255,255,0.7); font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .iva-btn {
+    padding: 4px 12px; font-size: 10px; border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.8); cursor: pointer; font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: 0.05em;
+  }
+  .iva-btn.active { background: var(--cafe); border-color: var(--cafe); color: var(--rojo-pale); }
+  .iva-btn:hover:not(.active) { background: rgba(255,255,255,0.22); }
+
+  .empty { text-align: center; padding: 40px 16px; color: var(--rojo-mid); font-size: 12px; background: var(--beige); font-family: 'Cinzel', serif; letter-spacing: 0.05em; }
+
+  #print-overlay { display: none; }
+  @media print {
+    body > * { display: none !important; }
+    #print-overlay { display: block !important; position: fixed; inset: 0; background: #fff; z-index: 9999; padding: 32px; color: #000; font-family: 'Cinzel', serif; }
+    #print-overlay h2 { font-size: 20px; margin-bottom: 4px; letter-spacing: 0.08em; }
+    #print-overlay .print-sub { font-size: 12px; color: #666; margin-bottom: 24px; }
+    #print-overlay table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    #print-overlay th { background: #8B1414; color: #fff; padding: 8px; border: 1px solid #A01E1E; text-align: left; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+    #print-overlay td { padding: 8px; border: 1px solid #D6C99A; color: #3D2B0A; background: #F5EDD6; }
+    #print-overlay .print-totals { margin-top: 24px; text-align: right; }
+    #print-overlay .print-totals p { margin: 4px 0; font-size: 14px; }
+    #print-overlay .grand-total { font-size: 18px; font-weight: 700; color: #8B1414; }
+  }
+</style>
+
+<div class="app">
+  <h2 style="position:absolute;width:1px;height:1px;overflow:hidden">Sistema de cotizaciones en paleta rojo y beige con fuente Cinzel.</h2>
+
+  <div class="header-bar">
+    <div class="logo-area" title="Haz clic para subir logo">
+      <div class="logo-placeholder" id="logo-placeholder"><i class="ti ti-photo" style="font-size:20px;display:block;margin-bottom:2px" aria-hidden="true"></i>Logo</div>
+      <img id="logo-img" style="display:none" alt="Logo empresa">
+      <input type="file" accept="image/*" id="logo-input" aria-label="Subir logo">
+    </div>
+    <div class="company-name-wrap">
+      <div class="company-name-display" id="name-display" title="Haz clic para editar">
+        <span id="name-text">Mi Empresa S.A.</span>
+        <i class="ti ti-edit" aria-hidden="true"></i>
+      </div>
+      <input class="company-name-input" id="name-input" style="display:none" value="Mi Empresa S.A." maxlength="60">
+      <div class="company-sub">Sistema de Cotizaciones</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <button class="btn" onclick="openPrint()" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.35);color:#fff"><i class="ti ti-printer" aria-hidden="true"></i> Imprimir</button>
+      <button class="btn" onclick="saveAll()" style="background:#fff;color:var(--rojo);border-color:rgba(255,255,255,0.5);font-weight:700"><i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" id="search-input" placeholder="Buscar cliente o concepto..." oninput="renderTable()">
+    <select id="month-filter" onchange="syncTab()" aria-label="Filtrar por mes"><option value="">Todos los meses</option></select>
+    <button class="btn" onclick="exportCSV()"><i class="ti ti-table-export" aria-hidden="true"></i> Exportar CSV</button>
+  </div>
+
+  <div class="month-tabs" id="month-tabs"></div>
+
+  <div class="quote-form">
+    <h3>Nueva Cotización</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Fecha</label><input type="date" id="f-date"></div>
+      <div class="form-group"><label>Cliente</label><input type="text" id="f-client" placeholder="Nombre del cliente"></div>
+      <div class="form-group"><label>Concepto</label><input type="text" id="f-concept" placeholder="Descripción"></div>
+      <div class="form-group"><label>Cantidad</label><input type="number" id="f-qty" value="1" min="1"></div>
+      <div class="form-group"><label>Precio Unit.</label><input type="number" id="f-price" placeholder="0.00" min="0" step="0.01"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px">
+      <button class="btn primary" onclick="addQuote()"><i class="ti ti-plus" aria-hidden="true"></i> Agregar</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-num">#</th>
+          <th class="col-date">Fecha</th>
+          <th class="col-cliente">Cliente</th>
+          <th class="col-concepto">Concepto</th>
+          <th class="col-cant" style="text-align:right">Cant.</th>
+          <th class="col-precio" style="text-align:right">P. Unit.</th>
+          <th class="col-total" style="text-align:right">Total</th>
+          <th class="col-acc" style="text-align:center">Acc.</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+    <div class="empty" id="empty-msg" style="display:none">
+      <i class="ti ti-file-off" style="font-size:28px;display:block;margin-bottom:8px" aria-hidden="true"></i>
+      Sin cotizaciones aún. Agrega la primera arriba.
+    </div>
+  </div>
+
+  <div class="totals-bar">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div class="iva-selector">
+        <span>IVA:</span>
+        <button class="iva-btn active" id="iva-none" onclick="setIva(0)">Sin IVA</button>
+        <button class="iva-btn" id="iva-10" onclick="setIva(10)">10%</button>
+        <button class="iva-btn" id="iva-16" onclick="setIva(16)">16%</button>
+      </div>
+      <div class="totals-row">
+        <div class="total-item"><div class="label">Subtotal</div><div class="val" id="t-sub">$0.00</div></div>
+        <div class="total-item" id="iva-col" style="display:none"><div class="label">IVA <span id="iva-pct-label"></span></div><div class="val" id="t-iva">$0.00</div></div>
+        <div class="total-item grand"><div class="label">Total</div><div class="val" id="t-total">$0.00</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="print-overlay">
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+    <img id="print-logo" style="height:48px;display:none" alt="">
+    <div><h2 id="print-company"></h2><div class="print-sub" id="print-subtitle"></div></div>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead>
+    <tbody id="print-body"></tbody>
+  </table>
+  <div class="print-totals">
+    <p>Subtotal: <strong id="p-sub"></strong></p>
+    <p id="p-iva-row" style="display:none">IVA (<span id="p-iva-pct"></span>%): <strong id="p-iva"></strong></p>
+    <p class="grand-total">Total: <span id="p-total"></span></p>
+  </div>
+</div>
+
+<script>
+let quotes=[],ivaRate=0,activeMonth='',companyName='Mi Empresa S.A.',logoDataUrl='',nextId=1;
+const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function fmt(n){return '$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function today(){return new Date().toISOString().split('T')[0];}
+document.getElementById('f-date').value=today();
+document.getElementById('name-display').onclick=function(){this.style.display='none';const i=document.getElementById('name-input');i.style.display='block';i.focus();i.select();};
+document.getElementById('name-input').onblur=function(){companyName=this.value||'Mi Empresa S.A.';document.getElementById('name-text').textContent=companyName;this.style.display='none';document.getElementById('name-display').style.display='flex';};
+document.getElementById('name-input').onkeydown=function(e){if(e.key==='Enter')this.blur();};
+document.getElementById('logo-input').onchange=function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(ev){logoDataUrl=ev.target.result;const img=document.getElementById('logo-img');img.src=logoDataUrl;img.style.display='block';document.getElementById('logo-placeholder').style.display='none';saveAll();};r.readAsDataURL(f);};
+function setIva(rate){ivaRate=rate;['iva-none','iva-10','iva-16'].forEach(id=>document.getElementById(id).classList.remove('active'));if(rate===0)document.getElementById('iva-none').classList.add('active');if(rate===10)document.getElementById('iva-10').classList.add('active');if(rate===16)document.getElementById('iva-16').classList.add('active');document.getElementById('iva-col').style.display=rate>0?'block':'none';document.getElementById('iva-pct-label').textContent=rate>0?rate+'%':'';renderTotals();}
+function addQuote(){const date=document.getElementById('f-date').value;const client=document.getElementById('f-client').value.trim();const concept=document.getElementById('f-concept').value.trim();const qty=parseFloat(document.getElementById('f-qty').value)||1;const price=parseFloat(document.getElementById('f-price').value)||0;if(!client||!concept||price<=0){alert('Completa cliente, concepto y precio.');return;}quotes.push({id:nextId++,date,client,concept,qty,price,total:qty*price});document.getElementById('f-client').value='';document.getElementById('f-concept').value='';document.getElementById('f-price').value='';document.getElementById('f-qty').value='1';document.getElementById('f-date').value=today();renderMonthTabs();renderTable();saveAll();}
+function deleteQuote(id){quotes=quotes.filter(q=>q.id!==id);renderMonthTabs();renderTable();saveAll();}
+function getMonthKey(d){const dt=new Date(d+'T00:00:00');return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');}
+function monthLabel(k){const[y,m]=k.split('-');return MONTHS[parseInt(m)-1]+' '+y;}
+function getFilteredQuotes(){const s=document.getElementById('search-input').value.toLowerCase();const mo=document.getElementById('month-filter').value||activeMonth;return quotes.filter(q=>{const ms=!s||q.client.toLowerCase().includes(s)||q.concept.toLowerCase().includes(s);const mm=!mo||getMonthKey(q.date)===mo;return ms&&mm;});}
+function renderMonthTabs(){const keys=[...new Set(quotes.map(q=>getMonthKey(q.date)))].sort();const sel=document.getElementById('month-filter');const cv=sel.value;sel.innerHTML='<option value="">Todos los meses</option>';keys.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=monthLabel(k);sel.appendChild(o);});sel.value=keys.includes(cv)?cv:'';const tabs=document.getElementById('month-tabs');tabs.innerHTML='';const all=document.createElement('button');all.className='month-tab'+((!activeMonth)?' active':'');all.textContent='Todos';all.onclick=()=>{activeMonth='';renderMonthTabs();renderTable();};tabs.appendChild(all);keys.forEach(k=>{const b=document.createElement('button');b.className='month-tab'+(activeMonth===k?' active':'');b.textContent=monthLabel(k);b.onclick=()=>{activeMonth=k;document.getElementById('month-filter').value=k;renderMonthTabs();renderTable();};tabs.appendChild(b);});}
+function syncTab(){activeMonth=document.getElementById('month-filter').value;renderMonthTabs();renderTable();}
+function renderTable(){const filtered=getFilteredQuotes();const tbody=document.getElementById('table-body');const empty=document.getElementById('empty-msg');tbody.innerHTML='';if(!filtered.length){empty.style.display='block';renderTotals([]);return;}empty.style.display='none';filtered.forEach((q,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="col-num" style="text-align:center;color:#A01E1E;font-weight:700">${i+1}</td><td class="col-date" style="font-size:10px;color:#5C4118">${q.date}</td><td class="col-cliente" style="font-weight:700;color:#3D2B0A">${q.client}</td><td class="col-concepto" style="color:#5C4118">${q.concept}</td><td class="col-cant" style="text-align:right;color:#3D2B0A">${q.qty}</td><td class="col-precio" style="text-align:right;color:#5C4118">${fmt(q.price)}</td><td class="col-total" style="text-align:right;font-weight:700;color:#8B1414">${fmt(q.total)}</td><td class="col-acc" style="text-align:center"><button class="btn danger" onclick="deleteQuote(${q.id})" style="padding:4px 8px;font-size:11px" aria-label="Eliminar"><i class="ti ti-trash" aria-hidden="true"></i></button></td>`;tbody.appendChild(tr);});renderTotals(filtered);}
+function renderTotals(filtered){const list=filtered!==undefined?filtered:getFilteredQuotes();const sub=list.reduce((a,q)=>a+q.total,0);const iva=sub*ivaRate/100;document.getElementById('t-sub').textContent=fmt(sub);document.getElementById('t-iva').textContent=fmt(iva);document.getElementById('t-total').textContent=fmt(sub+iva);}
+function openPrint(){const filtered=getFilteredQuotes();const sub=filtered.reduce((a,q)=>a+q.total,0);const iva=sub*ivaRate/100;const month=activeMonth?monthLabel(activeMonth):'Todos los meses';document.getElementById('print-company').textContent=companyName;document.getElementById('print-subtitle').textContent='Cotizaciones — '+month+' · Generado: '+new Date().toLocaleDateString('es-MX');const pl=document.getElementById('print-logo');if(logoDataUrl){pl.src=logoDataUrl;pl.style.display='block';}else{pl.style.display='none';}document.getElementById('print-body').innerHTML=filtered.map((q,i)=>`<tr><td>${i+1}</td><td>${q.date}</td><td>${q.client}</td><td>${q.concept}</td><td>${q.qty}</td><td>${fmt(q.price)}</td><td>${fmt(q.total)}</td></tr>`).join('');document.getElementById('p-sub').textContent=fmt(sub);if(ivaRate>0){document.getElementById('p-iva-row').style.display='block';document.getElementById('p-iva-pct').textContent=ivaRate;document.getElementById('p-iva').textContent=fmt(iva);}else{document.getElementById('p-iva-row').style.display='none';}document.getElementById('p-total').textContent=fmt(sub+iva);document.getElementById('print-overlay').style.display='block';window.print();document.getElementById('print-overlay').style.display='none';}
+function exportCSV(){const filtered=getFilteredQuotes();if(!filtered.length){alert('No hay cotizaciones para exportar.');return;}const rows=[['#','Fecha','Cliente','Concepto','Cantidad','Precio Unitario','Total']];filtered.forEach((q,i)=>rows.push([i+1,q.date,q.client,q.concept,q.qty,q.price,q.total]));const csv=rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='cotizaciones.csv';a.click();}
+async function saveAll(){try{await window.storage.set('cotizaciones_v5',JSON.stringify({quotes,ivaRate,companyName,logoDataUrl,nextId}));}catch(e){}}
+async function loadAll(){try{const res=await window.storage.get('cotizaciones_v5');if(res&&res.value){const d=JSON.parse(res.value);quotes=d.quotes||[];ivaRate=d.ivaRate||0;companyName=d.companyName||'Mi Empresa S.A.';logoDataUrl=d.logoDataUrl||'';nextId=d.nextId||1;document.getElementById('name-text').textContent=companyName;document.getElementById('name-input').value=companyName;if(logoDataUrl){document.getElementById('logo-img').src=logoDataUrl;document.getElementById('logo-img').style.display='block';document.getElementById('logo-placeholder').style.display='none';}setIva(ivaRate);}}catch(e){}renderMonthTabs();renderTable();}
+loadAll();
+</script>
